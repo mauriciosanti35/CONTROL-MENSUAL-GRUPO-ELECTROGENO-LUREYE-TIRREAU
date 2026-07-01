@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Inspección Mensual - GENERADORES ACCESS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        .font-signature { font-family: 'Dancing Script', cursive; }
+    </style>
+</head>
+<body class="bg-gray-100 py-4 px-2">
+ 
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow-lg border border-gray-300">
+        <div class="flex justify-between items-center border-b-2 border-black pb-4 mb-6">
+            <div class="w-2/3">
+                <h1 class="text-lg font-bold uppercase text-gray-800 tracking-tight">PRUEBA MENSUAL - ENERGÍA DE EMERGENCIA / RESERVA (GENERADOR ACCIONADO POR MOTOR)</h1>
+            </div>
+            <div class="w-1/3 flex justify-end items-center">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF48GAfBiNyZh2fPJF-l8q0Dk1Dqn5tQ2r4g&s" alt="Logo ACCESS" class="h-16 object-contain">
+            </div>
+        </div>
+
+        <form id="auditForm" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold uppercase text-gray-500">Inspección realizada por:</label>
+                    <select id="inspector" onchange="updateSignatureDisplay()" class="border-b-2 border-blue-900 p-1 bg-transparent font-bold text-blue-900 focus:outline-none">
+                        <option value="Mauricio Santibañez">Mauricio Santibañez</option>
+                        <option value="Karen Cañete">Karen Cañete</option>
+                    </select>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold uppercase text-gray-500">Fecha de inspección:</label>
+                    <input type="date" id="fecha" value="2026-06-23" class="border-b-2 border-blue-900 p-1 bg-transparent font-bold focus:outline-none">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold uppercase text-gray-500">Instalación / Bodega:</label>
+                    <select id="instalacion" class="border-b-2 border-blue-900 p-1 bg-transparent font-bold text-blue-900 focus:outline-none">
+                        <option value="Access">Accesscorp</option>
+                        <option value="Oficina Central">Oficina Central</option>
+                    </select>
+                </div>
+            </div>
+ 
+            <div class="overflow-x-auto text-[11px] pt-4">
+                <table class="w-full border-collapse border-2 border-black">
+                    <thead class="bg-gray-800 text-white uppercase text-center">
+                        <tr>
+                            <th class="border border-black p-2">EQUIPO / SISTEMA</th>
+                            <th class="border border-black p-2 w-16">HORA INICIO</th>
+                            <th class="border border-black p-2 w-16">HORA TÉRMINO</th>
+                            <th class="border border-black p-2 w-16">DURACIÓN (MIN)</th>
+                            <th class="border border-black p-2 w-20">HORÓMETRO</th>
+                            <th class="border border-black p-2 w-20">ENCENDIDO INMEDIATO</th>
+                            <th class="border border-black p-2 w-20">NIVEL DIESEL</th>
+                            <th class="border border-black p-2 w-1/4">OBSERVACIONES</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-800 text-center">
+                        <tr class="bg-gray-200 font-bold uppercase text-left">
+                            <td colspan="8" class="border border-black p-2 tracking-wider">Sistemas de Respaldo Eléctrico (Mes: Junio)</td>
+                        </tr>
+                        <!-- EQUIPO PRINCIPAL -->
+                        <tr data-item="Lureye">
+                            <td class="border border-black p-2 font-bold bg-gray-50 text-left">GRUPO ELECTROGENO PRINCIPAL: LUREYE</td>
+                            <td class="border border-black p-1"><input type="text" id="lureye_ini" value="15:51" class="w-full text-center outline-none bg-transparent"></td>
+                            <td class="border border-black p-1"><input type="text" id="lureye_ter" value="16:21" class="w-full text-center outline-none bg-transparent"></td>
+                            <td class="border border-black p-1"><input type="number" id="lureye_dur" value="30" class="w-full text-center outline-none bg-transparent"></td>
+                            <td class="border border-black p-1"><input type="text" id="lureye_hor" value="722" class="w-full text-center outline-none bg-transparent"></td>
+                            <td class="border border-black p-1">
+                                <select id="lureye_enc" class="w-full bg-white text-center cursor-pointer font-bold"><option value="Si" selected>Si</option><option value="No">No</option></select>
+                            </td>
+                            <td class="border border-black p-1"><input type="text" id="lureye_die" value="4/4" class="w-full text-center font-bold text-green-700 outline-none bg-transparent"></td>
+                            <td class="border border-black p-1 text-left"><input type="text" id="lureye_ob" class="w-full outline-none px-1" placeholder="Sin observaciones..."></td>
+                        </tr>
+                        <!-- EQUIPO SECUNDARIO -->
+                        <tr data-item="Tirreau">
+                            <td class="border border-black p-2 font-bold bg-gray-50 text-left">GRUPO ELECTROGENO SECUNDARIO: TIRREAU</td>
+                            <td class="border border-black p-1"><input type="text" id="tirreau_ini" value="15:58" class="w-full text-center outline-none bg-transparent"></td>
+                            <td class="border border-black p-1"><input type="text" id="tirreau_ter" value="16:28" class="w-full text-center outline-none bg-transparent"></td>
+                            <td class="border border-black p-1"><input type="number" id="tirreau_dur" value="30" class="w-full text-center outline-none bg-transparent"></td>
+                            <td class="border border-black p-1"><input type="text" id="tirreau_hor" value="32.6" class="w-full text-center outline-none bg-transparent"></td>
+                            <td class="border border-black p-1">
+                                <select id="tirreau_enc" class="w-full bg-white text-center cursor-pointer font-bold"><option value="Si" selected>Si</option><option value="No">No</option></select>
+                            </td>
+                            <td class="border border-black p-1"><input type="text" id="tirreau_die" value="49%" class="w-full text-center font-bold text-orange-600 outline-none bg-transparent"></td>
+                            <td class="border border-black p-1 text-left"><input type="text" id="tirreau_ob" class="w-full outline-none px-1" value="" placeholder="Nota..."></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+ 
+            <div class="mt-8 p-4 w-full md:w-80 border-2 border-black bg-gray-50">
+                <label class="block text-[10px] font-bold mb-1 uppercase text-gray-500">Firma Electrónica:</label>
+                <div id="signature-display" class="font-signature text-3xl text-blue-900 border-b border-gray-300 pb-2 mb-1">
+                    Mauricio Santibañez
+                </div>
+                <p class="text-[9px] text-gray-600 font-bold italic uppercase tracking-tighter">Firmado electrónicamente por el responsable</p>
+            </div>
+ 
+            <button type="button" onclick="generatePDF()" class="w-full bg-blue-900 text-white font-bold py-4 rounded hover:bg-black transition tracking-[0.2em] uppercase shadow-lg">Finalizar e Imprimir Reporte</button>
+        </form>
+    </div>
+ 
+    <script>
+        // Actualiza el texto de la firma manuscrita al cambiar de inspector
+        function updateSignatureDisplay() {
+            document.getElementById('signature-display').innerText = document.getElementById('inspector').value;
+        }
+ 
+        // Generación del archivo PDF con formato oficial
+        async function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('l', 'mm', 'a4'); // Se cambia a horizontal (landscape) para mejor visualización de las columnas
+
+            const inspector = document.getElementById('inspector').value;
+            const fecha = document.getElementById('fecha').value;
+            const instalacion = document.getElementById('instalacion').value;
+ 
+            // Inserción del logo de Access en el PDF
+            const logoUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF48GAfBiNyZh2fPJF-l8q0Dk1Dqn5tQ2r4g&s";
+            try {
+                doc.addImage(logoUrl, 'JPEG', 250, 10, 30, 15);
+            } catch (e) {
+                console.error("No se pudo cargar el logo en el PDF");
+            }
+ 
+            // Encabezado y títulos del PDF
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(14);
+            doc.text("PRUEBA MENSUAL - ENERGÍA DE EMERGENCIA / RESERVA", 15, 18);
+            doc.setFontSize(11);
+            doc.text("SISTEMA DE SEGURIDAD OPERACIONAL - ACCESS", 15, 24);
+            
+            doc.setDrawColor(0, 0, 0);
+            doc.line(15, 30, 282, 30);
+ 
+            // Metadatos de control institucional
+            doc.setFontSize(9);
+            doc.text(`Supervisor Responsable: ${inspector}`, 15, 38);
+            doc.text(`Ubicación / Instalación: ${instalacion}`, 15, 44);
+            doc.text(`Fecha de la Prueba: ${fecha}`, 220, 38);
+ 
+            // Generación automática de la tabla de datos en el PDF
+            doc.autoTable({
+                startY: 50,
+                theme: 'grid',
+                head: [['EQUIPO / SISTEMA', 'H. INICIO', 'H. TÉRMINO', 'DUR (MIN)', 'HORÓMETRO', 'ENC. INMED.', 'NIVEL DIESEL', 'OBSERVACIONES']],
+                body: [
+                    [{content: 'SISTEMAS DE RESPALDO ELÉCTRICO (MES: JUNIO)', colspan: 8, styles: {fillColor: [220, 225, 230], fontStyle: 'bold', halign: 'left'}}],
+                    [
+                        'GRUPO ELECTROGENO PRINCIPAL: LUREYE', 
+                        document.getElementById('lureye_ini').value, 
+                        document.getElementById('lureye_ter').value, 
+                        document.getElementById('lureye_dur').value, 
+                        document.getElementById('lureye_hor').value, 
+                        document.getElementById('lureye_enc').value, 
+                        document.getElementById('lureye_die').value, 
+                        document.getElementById('lureye_ob').value || 'Sin observaciones'
+                    ],
+                    [
+                        'GRUPO ELECTROGENO SECUNDARIO: TIRREAU', 
+                        document.getElementById('tirreau_ini').value, 
+                        document.getElementById('tirreau_ter').value, 
+                        document.getElementById('tirreau_dur').value, 
+                        document.getElementById('tirreau_hor').value, 
+                        document.getElementById('tirreau_enc').value, 
+                        document.getElementById('tirreau_die').value, 
+                        document.getElementById('tirreau_ob').value || 'Sin observaciones'
+                    ]
+                ],
+                headStyles: { fillColor: [30, 58, 138], textColor: 255, halign: 'center' },
+                styles: { fontSize: 9, cellPadding: 3, halign: 'center' },
+                columnStyles: { 
+                    0: { fontStyle: 'bold', halign: 'left', width: 80 }, 
+                    7: { halign: 'left', width: 60 }
+                }
+            });
+ 
+            // Inserción final de la Firma
+            const finalY = doc.lastAutoTable.finalY + 15;
+            doc.setDrawColor(30, 58, 138);
+            doc.line(15, finalY + 10, 80, finalY + 10);
+
+            doc.setFont("times", "italic");
+            doc.setFontSize(16);
+            doc.setTextColor(30, 58, 138);
+            doc.text(inspector, 15, finalY + 8);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8);
+            doc.setTextColor(100);
+            doc.text("Firmado electrónicamente por el responsable", 15, finalY + 14);
+ 
+            // Descarga automática del Reporte
+            doc.save(`PRUEBA_GENERADORES_ACCESS_${fecha}.pdf`);
+        }
+    </script>
+</body>
+</html>
