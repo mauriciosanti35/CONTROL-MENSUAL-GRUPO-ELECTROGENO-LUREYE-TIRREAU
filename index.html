@@ -31,6 +31,8 @@
                     <select id="inspector" onchange="updateSignatureDisplay()" class="border-b-2 border-blue-900 p-1 bg-transparent font-bold text-blue-900 focus:outline-none">
                         <option value="Mauricio Santibañez">Mauricio Santibañez</option>
                         <option value="Karen Cañete">Karen Cañete</option>
+                        <option value="Vinicio Lopez">Vinicio López</option>
+                        <option value="Alejandro Garay">Alejandro Garay</option>
                     </select>
                 </div>
                 <div class="flex flex-col">
@@ -64,7 +66,6 @@
                         <tr class="bg-gray-200 font-bold uppercase text-left">
                             <td colspan="8" class="border border-black p-2 tracking-wider">Sistemas de Respaldo Eléctrico (Mes: Junio)</td>
                         </tr>
-                        <!-- EQUIPO PRINCIPAL -->
                         <tr data-item="Lureye">
                             <td class="border border-black p-2 font-bold bg-gray-50 text-left">GRUPO ELECTROGENO PRINCIPAL: LUREYE</td>
                             <td class="border border-black p-1"><input type="text" id="lureye_ini" value="15:51" class="w-full text-center outline-none bg-transparent"></td>
@@ -77,7 +78,6 @@
                             <td class="border border-black p-1"><input type="text" id="lureye_die" value="4/4" class="w-full text-center font-bold text-green-700 outline-none bg-transparent"></td>
                             <td class="border border-black p-1 text-left"><input type="text" id="lureye_ob" class="w-full outline-none px-1" placeholder="Sin observaciones..."></td>
                         </tr>
-                        <!-- EQUIPO SECUNDARIO -->
                         <tr data-item="Tirreau">
                             <td class="border border-black p-2 font-bold bg-gray-50 text-left">GRUPO ELECTROGENO SECUNDARIO: TIRREAU</td>
                             <td class="border border-black p-1"><input type="text" id="tirreau_ini" value="15:58" class="w-full text-center outline-none bg-transparent"></td>
@@ -115,7 +115,7 @@
         // Generación del archivo PDF con formato oficial
         async function generatePDF() {
             const { jsPDF } = window.jspdf;
-            const doc = new jsPDF('l', 'mm', 'a4'); // Se cambia a horizontal (landscape) para mejor visualización de las columnas
+            const doc = new jsPDF('l', 'mm', 'a4'); // Formato horizontal
 
             const inspector = document.getElementById('inspector').value;
             const fecha = document.getElementById('fecha').value;
